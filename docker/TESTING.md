@@ -18,6 +18,7 @@ This is the plan for when Saha gives Teddy access to a Linux server. Nothing her
 | Lab 3: `docker compose up`, `curl localhost:8000` shows the API's message | Two containers talk to each other by name |
 | Lab 4: visit the counter 3 times, restart, visit again — count continues | The volume keeps data across a restart |
 | Lab 5: `docker compose up --scale web=3`, 3 containers listed | Scaling to 3 copies works |
+| UBI: build Standard, Minimal and Micro examples, each answers on its port | All three UBI flavours build and run; sizes show Micro smallest, Standard largest |
 
 Every check cleans up after itself (stops containers, removes the test network and volume). It does not delete anything else on the server, and it does not install software.
 

@@ -20,7 +20,7 @@ cleanup() {
   docker compose -f docker/labs/03-networking/docker-compose.yml down >/dev/null 2>&1 || true
   docker compose -f docker/labs/04-storage/docker-compose.yml down -v >/dev/null 2>&1 || true
   docker compose -f docker/labs/05-orchestration-overview/docker-compose.yml down >/dev/null 2>&1 || true
-  docker rm -f hello crashy hello-test >/dev/null 2>&1 || true
+  docker rm -f hello crashy hello-test ubi-standard-test ubi-minimal-test ubi-micro-test >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
 
@@ -89,6 +89,21 @@ sleep 2
 COUNT=$(docker compose -f docker/labs/05-orchestration-overview/docker-compose.yml ps -q web | wc -l)
 if [ "$COUNT" -eq 3 ]; then ok "Lab 5 scales to 3 web containers"; else bad "Lab 5 expected 3 web containers, got $COUNT"; fi
 (cd docker/labs/05-orchestration-overview && docker compose down >/dev/null 2>&1)
+echo
+
+# --- UBI images: standard, minimal, micro ---
+echo "-- UBI images --"
+check "UBI Standard builds" docker build -t clouddevs-ubi-standard:1.0 docker/ubi-images/examples/01-standard-python
+check "UBI Minimal builds" docker build -t clouddevs-ubi-minimal:1.0 docker/ubi-images/examples/02-minimal-python
+check "UBI Micro builds" docker build -t clouddevs-ubi-micro:1.0 docker/ubi-images/examples/03-micro-go
+docker run -d -p 8101:8000 --name ubi-standard-test clouddevs-ubi-standard:1.0 >/dev/null 2>&1
+docker run -d -p 8102:8000 --name ubi-minimal-test clouddevs-ubi-minimal:1.0 >/dev/null 2>&1
+docker run -d -p 8103:8000 --name ubi-micro-test clouddevs-ubi-micro:1.0 >/dev/null 2>&1
+sleep 3
+if curl -fsS http://localhost:8101 | grep -q "Hello from UBI Standard"; then ok "UBI Standard serves on localhost:8101"; else bad "UBI Standard did not answer on localhost:8101"; fi
+if curl -fsS http://localhost:8102 | grep -q "Hello from UBI Minimal"; then ok "UBI Minimal serves on localhost:8102"; else bad "UBI Minimal did not answer on localhost:8102"; fi
+if curl -fsS http://localhost:8103 | grep -q "Hello from UBI Micro"; then ok "UBI Micro serves on localhost:8103"; else bad "UBI Micro did not answer on localhost:8103"; fi
+docker rm -f ubi-standard-test ubi-minimal-test ubi-micro-test >/dev/null 2>&1
 echo
 
 echo "== Result: $PASS passed, $FAIL failed =="

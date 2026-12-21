@@ -30,6 +30,16 @@ Do them in order. Each one is 10–20 minutes.
 | [04 — Storage](labs/04-storage/README.md) | Save data with volumes and bind mounts, so a restart doesn't wipe it |
 | [05 — Orchestration overview](labs/05-orchestration-overview/README.md) | What orchestration is, in plain words — high level only, Kubernetes comes next |
 
+## UBI images — standard, minimal, micro
+
+Red Hat's free RHEL base images, the ones you'll meet in RHEL and OpenShift shops. See [ubi-images/](ubi-images/) for the full guide, with a working Dockerfile for each flavour:
+
+- **Standard** — full `dnf`, easiest to debug, biggest image
+- **Minimal** — `microdnf`, smaller, still easy to install a few packages
+- **Micro** — no package manager at all, smallest; build elsewhere and copy only the finished binary in (multi-stage build)
+
+Run `bash ubi-images/compare.sh` to build all three side by side and see the size difference for yourself.
+
 ## The 6 commands you will use most
 
 ```bash
