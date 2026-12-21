@@ -1,0 +1,5 @@
+services:
+  web:
+    build: ../01-build-and-run
+    ports:
+      - "8000-8002:8000"

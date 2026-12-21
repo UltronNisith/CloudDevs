@@ -1,0 +1,10 @@
+services:
+  counter:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - counter-data:/data
+
+volumes:
+  counter-data:
