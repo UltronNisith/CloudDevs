@@ -1,0 +1,14 @@
+# Example values for Lab 5. Copy this file to terraform.tfvars and fill
+# it in — terraform.tfvars is in .gitignore, this example is not.
+# Never put a real secret in a file that gets committed.
+aws_region   = "ap-northeast-1"
+aws_profile  = "my-aws-profile"
+instance_type = "t2.micro"
+key_name     = "my-key-pair"
+ssh_key_path = "~/.ssh/id_ed25519"
+environment  = "dev"
+
+# Secrets go here only in your own, gitignored terraform.tfvars:
+# db_password = "REPLACE-ME"
+# Better still: pass them with TF_VAR_db_password, or read them from
+# Secrets Manager — see secrets.tf.example and the README.

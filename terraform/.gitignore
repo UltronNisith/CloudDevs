@@ -1,0 +1,12 @@
+# Terraform working files — never commit these.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+# Variable files: the example ones in the labs are safe to commit
+# (they only hold greetings), but any real .tfvars may hold secrets.
+*.tfvars
+!terraform.tfvars.example
+!dev.tfvars
+!prod.tfvars

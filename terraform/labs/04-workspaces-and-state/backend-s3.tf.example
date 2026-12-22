@@ -1,0 +1,18 @@
+# The backend block lives in backend.tf for this lab (backend "local").
+# This file is the REMOTE version, for when you have AWS — see the
+# README, part 2. It is a .example file so Terraform ignores it until
+# you copy it over backend.tf and run: terraform init -migrate-state
+#
+# terraform {
+#   backend "s3" {
+#     bucket         = "my-terraform-state"      # your bucket, created first
+#     key            = "clouddevs/terraform.tfstate"
+#     region         = "ap-northeast-1"
+#     dynamodb_table = "terraform-locks"         # the lock table, created first
+#     encrypt        = true
+#   }
+# }
+#
+# Create the bucket and table first (see the README for the commands),
+# then swap this file in. Versioning + encryption on the bucket protect
+# the state; the DynamoDB table stops two applies running at once.
