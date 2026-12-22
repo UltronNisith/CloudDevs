@@ -11,7 +11,7 @@ No long theory first. Learn the idea in plain words, then do it.
 | Folder | What it is, in plain words | Status |
 | --- | --- | --- |
 | `docker/` | Pack an app into a box (a container) that runs the same everywhere | ✅ Ready — start here |
-| `kubernetes/` | Run lots of those boxes reliably, across many machines | Next — after Docker |
+| `kubernetes/` | Run lots of those boxes reliably, across many machines | ✅ Ready — after Docker |
 | `terraform/` | Write down your cloud setup as code, so you can create it again with one command | Coming next |
 | `helm/` | A tidy way to install and manage apps on Kubernetes | Coming next |
 | `cloudformation/` | AWS's own way to write down cloud setup as code | Coming next |
@@ -49,9 +49,9 @@ If `hello-world` prints a happy message, you're ready.
 
 ## Testing on a real Linux server (later)
 
-The Docker folder has a test script at `docker/scripts/test-on-linux-server.sh`.
+The Docker folder has a test script at `docker/scripts/test-on-linux-server.sh`, and the Kubernetes folder has one at `kubernetes/scripts/test-on-linux-server.sh`.
 
-When Saha gives Teddy access to a Linux server in future, Teddy can run that script there to check every Docker lab end-to-end: build, run, connect, store data, clean up. See `docker/TESTING.md` for exactly what it checks and what it needs.
+When Saha gives Teddy access to a Linux server in future, Teddy can run those scripts there to check every Docker and Kubernetes lab end-to-end: build, run, connect, store data, clean up. See `docker/TESTING.md` and `kubernetes/TESTING.md` for exactly what each checks and what it needs.
 
 Nothing here is tested on a server yet — the script is ready and waiting for that access.
 

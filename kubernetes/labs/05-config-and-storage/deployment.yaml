@@ -1,0 +1,45 @@
+# One copy of the counter app, wired to all three:
+# settings from the ConfigMap, password from the Secret,
+# and /data mounted from the PersistentVolumeClaim.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: counter
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: counter
+  template:
+    metadata:
+      labels:
+        app: counter
+    spec:
+      containers:
+        - name: counter
+          image: clouddevs-counter:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          env:
+            # From the ConfigMap (counter-settings).
+            - name: GREETING
+              valueFrom:
+                configMapKeyRef:
+                  name: counter-settings
+                  key: GREETING
+            # From the Secret (counter-secret). The real value never
+            # appears in this file.
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: counter-secret
+                  key: DB_PASSWORD
+          volumeMounts:
+            # Mount the claimed storage at /data, where the app writes.
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: counter-data

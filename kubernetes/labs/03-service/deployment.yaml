@@ -1,0 +1,44 @@
+# Two Deployments: the web page and the API it talks to.
+# Each is one copy for now — Lab 4 is where scaling happens.
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: clouddevs-web:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      containers:
+        - name: api
+          image: clouddevs-api:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000

@@ -1,0 +1,29 @@
+# A Deployment: "keep 3 copies of the hello app running".
+# Kubernetes creates the Pods, restarts any that die, and owns them.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello
+spec:
+  # How many copies (replicas) to keep running.
+  replicas: 3
+  # Which Pods belong to this Deployment: the ones labelled app: hello.
+  # The labels in the Pod template below MUST match this selector.
+  selector:
+    matchLabels:
+      app: hello
+  template:
+    metadata:
+      labels:
+        app: hello
+    spec:
+      containers:
+        - name: hello
+          # Built in this folder with: docker build -t clouddevs-hello:1.0 .
+          # Loaded into minikube with: minikube image load clouddevs-hello:1.0
+          image: clouddevs-hello:1.0
+          # Never: use the image already loaded in the cluster, don't go
+          # looking for it on the internet (it isn't published anywhere).
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000

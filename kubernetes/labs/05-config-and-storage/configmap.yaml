@@ -1,0 +1,12 @@
+# ConfigMap: settings that are NOT secret.
+# The app reads these as environment variables.
+# Change a value here, re-apply, restart the Deployment, and every
+# copy of the app picks it up — without rebuilding the image.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: counter-settings
+data:
+  GREETING: "Hello from Kubernetes"
+  # The counter app also reads this one, to show where its data lives.
+  DATA_FILE: "/data/count.txt"

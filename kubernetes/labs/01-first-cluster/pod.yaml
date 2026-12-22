@@ -1,0 +1,17 @@
+# One Pod, running the tiny nginx web server.
+# A Pod is the smallest thing Kubernetes runs: a wrapper around one container.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hello-pod
+  labels:
+    app: hello
+spec:
+  containers:
+    # name: a nickname for this container, used in logs and exec commands.
+    # image: which image to run. nginx is a small, well-known web server.
+    # ports: the port the app listens on inside the container.
+    - name: web
+      image: nginx:1.27
+      ports:
+        - containerPort: 80

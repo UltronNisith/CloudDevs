@@ -1,0 +1,27 @@
+# Version 2 of the hello app. Identical to v1 except GREETING.
+# Applying this file triggers a rolling update: new Pods come up
+# one at a time, and the old ones go away only once the new ones
+# are healthy — so the app never goes down.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hello
+  template:
+    metadata:
+      labels:
+        app: hello
+    spec:
+      containers:
+        - name: hello
+          image: clouddevs-hello:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          env:
+            - name: GREETING
+              value: "Hello v2"
