@@ -12,6 +12,7 @@ No long theory first. Learn the idea in plain words, then do it.
 | --- | --- | --- |
 | `docker/` | Pack an app into a box (a container) that runs the same everywhere | ✅ Ready — start here |
 | `kubernetes/` | Run lots of those boxes reliably, across many machines | ✅ Ready — after Docker |
+| `arch/` | Which RHEL (8 vs 9), which CPU (amd64 vs arm64), and how UBI ties them together | ✅ Ready — read alongside Docker |
 | `terraform/` | Write down your cloud setup as code, so you can create it again with one command | Coming next |
 | `helm/` | A tidy way to install and manage apps on Kubernetes | Coming next |
 | `cloudformation/` | AWS's own way to write down cloud setup as code | Coming next |

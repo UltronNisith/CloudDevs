@@ -170,3 +170,7 @@ If you just want "UBI + Python" without installing Python yourself, start from o
 - Red Hat Developer, "Build lightweight and secure container images using RHEL UBI" — size and package-count comparison: https://developers.redhat.com/articles/2021/11/30/build-lightweight-and-secure-container-images-using-rhel-ubi
 
 Sizes above are approximate — check `docker images` after you build, that's the real number for your machine.
+
+## Which UBI version, and which CPU?
+
+That's in [../arch/README.md](../arch/README.md) — RHEL 8 vs 9, amd64 vs arm64, and a UBI reference table that maps them together. Short version: UBI 9 matches RHEL 9, and the same UBI tag is published for amd64, arm64, s390x and ppc64le, so Docker pulls the right variant for your machine.
