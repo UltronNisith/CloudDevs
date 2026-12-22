@@ -1,0 +1,39 @@
+# Default settings for the counter chart.
+# Change these, or override them with --set or -f, and the installed
+# app changes — without touching the chart's templates.
+
+# How many copies of the app to keep running.
+replicaCount: 1
+
+image:
+  repository: clouddevs-counter
+  tag: "1.0"
+  # Never: use the image already loaded in the cluster, don't go
+  # looking for it on the internet (it isn't published anywhere).
+  pullPolicy: Never
+
+service:
+  type: ClusterIP
+  port: 8000
+
+# What the app says when you visit it. It reaches the app through
+# the ConfigMap (see templates/configmap.yaml).
+greeting: "Hello from Helm"
+
+# Where the app saves its count file. The app reads this from the
+# ConfigMap too, and the folder is backed by the PVC below.
+dataFile: "/data/count.txt"
+
+# Storage for the count. When enabled, the chart creates a
+# PersistentVolumeClaim and mounts it at /data, so the count
+# survives Pod deletes and chart upgrades. When disabled, no PVC
+# is created and the count restarts at 1 every time the Pod dies.
+persistence:
+  enabled: true
+  size: 1Gi
+  # Empty means "use the cluster's default storage class".
+  storageClass: ""
+
+# Leave these empty unless you need to rename things Helm creates.
+nameOverride: ""
+fullnameOverride: ""

@@ -1,0 +1,13 @@
+Hello is installed! The app says: "{{ .Values.greeting }}"
+
+To reach it from your own machine:
+
+  kubectl port-forward svc/{{ include "hello.fullname" . }} 8000:8000
+
+Then open http://localhost:8000 in your browser, or run:
+
+  curl http://localhost:8000
+
+To change what it says:
+
+  helm upgrade {{ .Release.Name }} {{ .Chart.Name }}/ --set greeting="Your message here"

@@ -1,0 +1,22 @@
+# PersistentVolumeClaim: "please give me storage that keeps existing
+# even if my Pod dies". Only created when persistence is switched on
+# in values.yaml — with persistence.enabled: false, this whole file
+# renders to nothing. The Pod mounts it at /data (see deployment.yaml).
+{{- if .Values.persistence.enabled }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "counter.fullname" . }}-data
+  labels:
+    {{- include "counter.labels" . | nindent 4 }}
+spec:
+  accessModes:
+    # ReadWriteOnce: one Pod at a time can write to it. Enough for this lab.
+    - ReadWriteOnce
+  {{- if .Values.persistence.storageClass }}
+  storageClassName: "{{ .Values.persistence.storageClass }}"
+  {{- end }}
+  resources:
+    requests:
+      storage: "{{ .Values.persistence.size }}"
+{{- end }}

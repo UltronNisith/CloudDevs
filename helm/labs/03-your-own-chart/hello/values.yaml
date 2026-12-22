@@ -1,0 +1,25 @@
+# Default settings for the hello chart.
+# Change these, or override them with --set or -f, and the installed
+# app changes — without touching the chart's templates.
+
+# How many copies of the app to keep running.
+replicaCount: 2
+
+image:
+  repository: clouddevs-hello
+  tag: "1.0"
+  # Never: use the image already loaded in the cluster, don't go
+  # looking for it on the internet (it isn't published anywhere).
+  pullPolicy: Never
+
+service:
+  type: ClusterIP
+  port: 8000
+
+# What the app says when you visit it. It reaches the app as the
+# GREETING environment variable (see templates/deployment.yaml).
+greeting: "Hello from Helm"
+
+# Leave these empty unless you need to rename things Helm creates.
+nameOverride: ""
+fullnameOverride: ""

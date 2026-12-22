@@ -1,0 +1,50 @@
+# One copy of the counter app, wired to the ConfigMap and the PVC.
+# Compare with kubernetes/labs/05-config-and-storage/deployment.yaml —
+# same file, except the names, the settings and the storage all come
+# from values.yaml instead of being written in by hand.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "counter.fullname" . }}
+  labels:
+    {{- include "counter.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "counter.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "counter.selectorLabels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: counter
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: "{{ .Values.image.pullPolicy }}"
+          ports:
+            - containerPort: 8000
+          env:
+            # From the ConfigMap this chart creates (see configmap.yaml).
+            - name: GREETING
+              valueFrom:
+                configMapKeyRef:
+                  name: {{ include "counter.fullname" . }}-settings
+                  key: GREETING
+            - name: DATA_FILE
+              valueFrom:
+                configMapKeyRef:
+                  name: {{ include "counter.fullname" . }}-settings
+                  key: DATA_FILE
+          {{- if .Values.persistence.enabled }}
+          volumeMounts:
+            # Mount the claimed storage at /data, where the app writes.
+            - name: data
+              mountPath: /data
+          {{- end }}
+      {{- if .Values.persistence.enabled }}
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: {{ include "counter.fullname" . }}-data
+      {{- end }}

@@ -1,0 +1,8 @@
+# Settings for the big install: three copies, reachable from outside.
+# Everything not listed here keeps the chart's default.
+replicaCount: 3
+
+service:
+  # NodePort: Kubernetes opens a port on the node itself, so you can
+  # reach the app from outside the cluster without a port-forward.
+  type: NodePort

@@ -1,0 +1,5 @@
+# The broken update: an image tag that does not exist.
+# There is no clouddevs-hello:does-not-exist image anywhere, so the
+# new Pods can never start. This is the update Lab 4 rolls back from.
+image:
+  tag: "does-not-exist"

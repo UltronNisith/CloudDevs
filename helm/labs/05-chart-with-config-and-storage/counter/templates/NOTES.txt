@@ -1,0 +1,17 @@
+Counter is installed! The app says: "{{ .Values.greeting }}"
+
+To reach it from your own machine:
+
+  kubectl port-forward svc/{{ include "counter.fullname" . }} 8000:8000
+
+Then run:
+
+  curl http://localhost:8000
+
+Visit it a few times and watch the visitor number climb. Then delete
+the Pod and visit again — the count keeps going, because it lives on
+the persistent volume, not inside the container.
+
+To change what it says:
+
+  helm upgrade {{ .Release.Name }} {{ .Chart.Name }}/ --set greeting="Your message here"

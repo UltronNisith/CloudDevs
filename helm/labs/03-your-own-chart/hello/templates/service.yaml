@@ -1,0 +1,17 @@
+# A Service: a stable address for the hello app.
+# Compare with kubernetes/labs/03-service/service.yaml — same idea,
+# with the type and port filled in from values.yaml.
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "hello.fullname" . }}
+  labels:
+    {{- include "hello.labels" . | nindent 4 }}
+spec:
+  type: "{{ .Values.service.type }}"
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: 8000
+      protocol: TCP
+  selector:
+    {{- include "hello.selectorLabels" . | nindent 4 }}

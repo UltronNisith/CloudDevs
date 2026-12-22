@@ -1,0 +1,29 @@
+# A Deployment: "keep {{ .Values.replicaCount }} copies of the hello app running".
+# Compare with kubernetes/labs/02-deployment/deployment.yaml — same file,
+# except the numbers that change are filled in from values.yaml.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "hello.fullname" . }}
+  labels:
+    {{- include "hello.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "hello.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "hello.selectorLabels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: hello
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: "{{ .Values.image.pullPolicy }}"
+          ports:
+            - containerPort: 8000
+          env:
+            # The greeting comes from the values file, not the image.
+            - name: GREETING
+              value: "{{ .Values.greeting }}"

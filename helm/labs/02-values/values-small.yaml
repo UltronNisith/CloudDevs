@@ -1,0 +1,8 @@
+# Settings for the small install: one copy, private inside the cluster.
+# Everything not listed here keeps the chart's default.
+replicaCount: 1
+
+service:
+  # ClusterIP: the app is reachable only from inside the cluster.
+  # (Use port-forward to reach it from your own machine.)
+  type: ClusterIP

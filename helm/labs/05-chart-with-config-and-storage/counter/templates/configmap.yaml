@@ -1,0 +1,13 @@
+# ConfigMap: settings that are NOT secret.
+# The app reads these as environment variables.
+# Change a value here — or override it with --set greeting=... at
+# upgrade time — and the app picks it up, without rebuilding the image.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "counter.fullname" . }}-settings
+  labels:
+    {{- include "counter.labels" . | nindent 4 }}
+data:
+  GREETING: "{{ .Values.greeting }}"
+  DATA_FILE: "{{ .Values.dataFile }}"
