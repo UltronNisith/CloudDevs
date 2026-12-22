@@ -1,0 +1,4 @@
+# Fallback settings for the greeting role.
+# Anything can override these — group_vars/, the playbook, or -e on the
+# command line — because defaults are the lowest layer of variables.
+greeting: "Hello from the greeting role!"

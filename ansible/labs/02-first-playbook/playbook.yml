@@ -1,0 +1,33 @@
+---
+# Lab 2 — first playbook.
+# Run from the ansible/ folder:
+#   ansible-playbook labs/02-first-playbook/playbook.yml
+# Run it twice: the first run changes things, the second reports changed=0.
+- name: First playbook — make a welcome folder and file
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    welcome_dir: /tmp/clouddevs-ansible
+    greeting: "Hello from Ansible!"
+  tasks:
+    - name: Make the welcome folder
+      ansible.builtin.file:
+        path: "{{ welcome_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Write the welcome file
+      ansible.builtin.copy:
+        dest: "{{ welcome_dir }}/welcome.txt"
+        content: "{{ greeting }}\n"
+        mode: "0644"
+
+    - name: Read the file back
+      ansible.builtin.command: cat "{{ welcome_dir }}/welcome.txt"
+      register: welcome_out
+      changed_when: false
+
+    - name: Show what the file says
+      ansible.builtin.debug:
+        msg: "{{ welcome_out.stdout }}"

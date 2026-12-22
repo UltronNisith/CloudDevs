@@ -1,0 +1,15 @@
+---
+# Tasks for the greeting role. The template lives in this role's own
+# templates/ folder, so it is found by name alone.
+- name: Make the welcome folder
+  ansible.builtin.file:
+    path: "{{ welcome_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Write the greeting file from the template
+  ansible.builtin.template:
+    src: greeting.txt.j2
+    dest: "{{ welcome_dir }}/greeting.txt"
+    mode: "0644"
+  notify: Restart the greeting app

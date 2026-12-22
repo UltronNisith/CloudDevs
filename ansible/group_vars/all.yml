@@ -1,0 +1,7 @@
+# Variables shared by every machine in the inventory.
+# group_vars/all.yml is loaded automatically for any playbook run with
+# this inventory — Lab 3 uses these, and the command line can override
+# any of them with -e.
+greeting: "Hello from Ansible!"
+app_name: clouddevs
+port: 8000

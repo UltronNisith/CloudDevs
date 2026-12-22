@@ -1,0 +1,34 @@
+---
+# Lab 3 — variables and templates.
+# The values come from group_vars/all.yml (shared by the whole inventory).
+# Run from the ansible/ folder:
+#   ansible-playbook labs/03-variables-and-templates/playbook.yml
+# Override one value for a single run:
+#   ansible-playbook labs/03-variables-and-templates/playbook.yml -e 'greeting="Hello from the command line!"'
+- name: Variables and templates — fill in a web page
+  hosts: localhost
+  connection: local
+  gather_facts: true
+  vars:
+    welcome_dir: /tmp/clouddevs-ansible
+  tasks:
+    - name: Make the welcome folder
+      ansible.builtin.file:
+        path: "{{ welcome_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Fill in the welcome page from the template
+      ansible.builtin.template:
+        src: templates/welcome.html.j2
+        dest: "{{ welcome_dir }}/welcome.html"
+        mode: "0644"
+
+    - name: Read the finished page back
+      ansible.builtin.command: cat "{{ welcome_dir }}/welcome.html"
+      register: page_out
+      changed_when: false
+
+    - name: Show the finished page
+      ansible.builtin.debug:
+        msg: "{{ page_out.stdout }}"

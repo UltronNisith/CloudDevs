@@ -15,6 +15,7 @@ No long theory first. Learn the idea in plain words, then do it.
 | `arch/` | Which RHEL (8 vs 9), which CPU (amd64 vs arm64), and how UBI ties them together | ✅ Ready — read alongside Docker |
 | `terraform/` | Write down your cloud setup as code, so you can create it again with one command | Coming next |
 | `helm/` | A tidy way to install and manage apps on Kubernetes | ✅ Ready — after Kubernetes |
+| `ansible/` | Set up servers the same way every time, from a file you can read | ✅ Ready — whenever you need to configure a server |
 | `cloudformation/` | AWS's own way to write down cloud setup as code | Coming next |
 | `linux/` | The commands and habits you need on a Linux server | Coming next |
 | `windows-powershell/` | The same kind of server work, on Windows with PowerShell | Coming next |
@@ -50,9 +51,9 @@ If `hello-world` prints a happy message, you're ready.
 
 ## Testing on a real Linux server (later)
 
-The Docker folder has a test script at `docker/scripts/test-on-linux-server.sh`, the Kubernetes folder has one at `kubernetes/scripts/test-on-linux-server.sh`, and the Helm folder has one at `helm/scripts/test-on-linux-server.sh`.
+The Docker folder has a test script at `docker/scripts/test-on-linux-server.sh`, the Kubernetes folder has one at `kubernetes/scripts/test-on-linux-server.sh`, the Helm folder has one at `helm/scripts/test-on-linux-server.sh`, and the Ansible folder has one at `ansible/scripts/test-on-linux-server.sh`.
 
-When Saha gives Teddy access to a Linux server in future, Teddy can run those scripts there to check every Docker, Kubernetes and Helm lab end-to-end: build, run, connect, store data, install, upgrade, roll back, clean up. See `docker/TESTING.md`, `kubernetes/TESTING.md` and `helm/TESTING.md` for exactly what each checks and what it needs.
+When Saha gives Teddy access to a Linux server in future, Teddy can run those scripts there to check every Docker, Kubernetes, Helm and Ansible lab end-to-end: build, run, connect, store data, install, upgrade, roll back, set up a server, deploy an app, clean up. See `docker/TESTING.md`, `kubernetes/TESTING.md`, `helm/TESTING.md` and `ansible/TESTING.md` for exactly what each checks and what it needs.
 
 Nothing here is tested on a server yet — the script is ready and waiting for that access.
 
@@ -60,7 +61,7 @@ Nothing here is tested on a server yet — the script is ready and waiting for t
 
 ```
 Docker → Kubernetes → Helm → Terraform → CloudFormation
-        ↘ Linux and PowerShell alongside, as you need them
+        ↘ Linux, PowerShell and Ansible alongside, as you need them
 ```
 
 Docker first, because Kubernetes is basically "Docker containers, managed at scale". If Docker makes sense, Kubernetes makes a lot more sense.

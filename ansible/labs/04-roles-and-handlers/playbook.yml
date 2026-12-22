@@ -1,0 +1,39 @@
+---
+# Lab 4 — roles and handlers.
+# Run from the ansible/ folder:
+#   ansible-playbook labs/04-roles-and-handlers/playbook.yml
+# Run it twice: the handler fires on the first run only.
+# Change the greeting and the handler fires again:
+#   ansible-playbook labs/04-roles-and-handlers/playbook.yml -e 'greeting="Hello from a new value!"'
+- name: Roles and handlers — use the greeting role
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    welcome_dir: /tmp/clouddevs-ansible
+  roles:
+    - greeting
+  tasks:
+    - name: Read the greeting file back
+      ansible.builtin.command: cat "{{ welcome_dir }}/greeting.txt"
+      register: greeting_out
+      changed_when: false
+
+    - name: Show the greeting file
+      ansible.builtin.debug:
+        msg: "{{ greeting_out.stdout }}"
+
+    # Handlers normally run at the very end of the play — after these
+    # tasks. Flush them now so the restart log exists before we read it.
+    - name: Run any waiting handlers now
+      ansible.builtin.meta: flush_handlers
+
+    - name: Read the restart log back
+      ansible.builtin.command: cat "{{ welcome_dir }}/restarts.log"
+      register: restarts_out
+      changed_when: false
+      failed_when: false
+
+    - name: Show the restart log
+      ansible.builtin.debug:
+        msg: "{{ restarts_out.stdout | default('(no restarts yet)') }}"
