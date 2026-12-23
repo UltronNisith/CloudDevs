@@ -1,0 +1,25 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: CloudDevs Lab 4 — child template. The logs bucket.
+
+Parameters:
+  Environment:
+    Description: Which environment this stack is for.
+    Type: String
+    Default: dev
+
+Resources:
+  LogsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      VersioningConfiguration:
+        Status: Enabled
+      Tags:
+        - Key: Name
+          Value: clouddevs-logs
+        - Key: Environment
+          Value: !Ref Environment
+
+Outputs:
+  BucketName:
+    Description: The logs bucket's name.
+    Value: !Ref LogsBucket

@@ -1,0 +1,24 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: CloudDevs Lab 1 — first stack. One versioned S3 bucket.
+
+# The bucket has no name here on purpose: AWS generates a unique one,
+# so this lab works for everyone, first time, with no naming clash.
+Resources:
+  AppBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      VersioningConfiguration:
+        Status: Enabled
+      Tags:
+        - Key: Name
+          Value: clouddevs-app
+        - Key: Environment
+          Value: dev
+
+Outputs:
+  BucketName:
+    Description: The name AWS gave the bucket.
+    Value: !Ref AppBucket
+  BucketArn:
+    Description: The bucket's ARN.
+    Value: !GetAtt AppBucket.Arn

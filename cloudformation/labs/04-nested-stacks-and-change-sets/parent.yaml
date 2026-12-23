@@ -1,0 +1,38 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: "CloudDevs Lab 4 — parent template. Two nested stacks: app bucket and logs bucket."
+
+Parameters:
+  TemplateBucket:
+    Description: The S3 bucket holding the child templates (child-app.yaml and child-logs.yaml).
+    Type: String
+  Environment:
+    Description: Which environment this stack is for.
+    Type: String
+    Default: dev
+    AllowedValues:
+      - dev
+      - staging
+      - prod
+
+Resources:
+  AppStack:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: !Sub "https://s3.${AWS::Region}.amazonaws.com/${TemplateBucket}/child-app.yaml"
+      Parameters:
+        Environment: !Ref Environment
+
+  LogsStack:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: !Sub "https://s3.${AWS::Region}.amazonaws.com/${TemplateBucket}/child-logs.yaml"
+      Parameters:
+        Environment: !Ref Environment
+
+Outputs:
+  AppBucketName:
+    Description: The app bucket's name, passed through from the child stack.
+    Value: !GetAtt AppStack.Outputs.BucketName
+  LogsBucketName:
+    Description: The logs bucket's name, passed through from the child stack.
+    Value: !GetAtt LogsStack.Outputs.BucketName

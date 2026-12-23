@@ -1,0 +1,77 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: CloudDevs Lab 2 — parameters, mappings and conditions. One template, dev and prod.
+
+Parameters:
+  Environment:
+    Description: Which environment this stack is for.
+    Type: String
+    Default: dev
+    AllowedValues:
+      - dev
+      - staging
+      - prod
+  BucketPrefix:
+    Description: The start of the bucket names. Bucket names must be unique across all of AWS, so the stack name is added to make them unique.
+    Type: String
+    Default: clouddevs
+    MinLength: 3
+    MaxLength: 20
+    AllowedPattern: "^[a-z0-9-]+$"
+    ConstraintDescription: Use lowercase letters, numbers and hyphens only.
+
+Mappings:
+  # Per-environment settings. Add a row here to support a new environment.
+  EnvironmentConfig:
+    dev:
+      LifecycleDays: 30
+    staging:
+      LifecycleDays: 60
+    prod:
+      LifecycleDays: 90
+
+Conditions:
+  IsProd: !Equals [!Ref Environment, prod]
+
+Resources:
+  AppBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "${BucketPrefix}-${AWS::StackName}-app"
+      VersioningConfiguration:
+        Status: Enabled
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpireOldVersions
+            Status: Enabled
+            NoncurrentVersionExpirationInDays: !FindInMap [EnvironmentConfig, !Ref Environment, LifecycleDays]
+      Tags:
+        - Key: Name
+          Value: !Sub "${BucketPrefix}-app"
+        - Key: Environment
+          Value: !Ref Environment
+
+  # Only created when Environment is prod.
+  LogsBucket:
+    Type: AWS::S3::Bucket
+    Condition: IsProd
+    Properties:
+      BucketName: !Sub "${BucketPrefix}-${AWS::StackName}-logs"
+      VersioningConfiguration:
+        Status: Enabled
+      Tags:
+        - Key: Name
+          Value: !Sub "${BucketPrefix}-logs"
+        - Key: Environment
+          Value: !Ref Environment
+
+Outputs:
+  AppBucketName:
+    Description: The app bucket's name.
+    Value: !Ref AppBucket
+  LifecycleDays:
+    Description: How long old versions are kept, from the mapping.
+    Value: !FindInMap [EnvironmentConfig, !Ref Environment, LifecycleDays]
+  LogsBucketName:
+    Description: The logs bucket's name (prod only).
+    Condition: IsProd
+    Value: !Ref LogsBucket

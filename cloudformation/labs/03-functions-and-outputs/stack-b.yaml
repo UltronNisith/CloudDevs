@@ -1,0 +1,43 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: CloudDevs Lab 3 — stack B, the importer. Reads stack A's exports.
+
+Parameters:
+  SourceStackName:
+    Description: The name of the stack that exports the bucket (stack A).
+    Type: String
+    Default: clouddevs-exports
+
+Resources:
+  LogsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      # Join the imported bucket name with "-logs": <app-bucket>-logs.
+      # A function inside a function uses the long Fn:: form — YAML only
+      # allows one ! tag on a value, so !ImportValue !Sub "..." is not valid.
+      BucketName: !Join
+        - "-"
+        - - Fn::ImportValue:
+              Fn::Sub: "${SourceStackName}-bucket-name"
+          - logs
+      VersioningConfiguration:
+        Status: Enabled
+      Tags:
+        - Key: Name
+          Value: !Sub
+            - "${Bucket}-logs"
+            - Bucket:
+                Fn::ImportValue:
+                  Fn::Sub: "${SourceStackName}-bucket-name"
+        # The imported ARN, kept as a tag — an output would just repeat
+        # the export, and cfn-lint warns about that (W6001).
+        - Key: SourceBucketArn
+          Value:
+            Fn::ImportValue:
+              Fn::Sub: "${SourceStackName}-bucket-arn"
+        - Key: Environment
+          Value: dev
+
+Outputs:
+  LogsBucketName:
+    Description: The logs bucket's name.
+    Value: !Ref LogsBucket

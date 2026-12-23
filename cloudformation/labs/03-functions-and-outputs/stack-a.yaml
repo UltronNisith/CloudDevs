@@ -1,0 +1,30 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: CloudDevs Lab 3 — stack A, the exporter. One bucket, two exported values.
+
+Resources:
+  AppBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      VersioningConfiguration:
+        Status: Enabled
+      Tags:
+        - Key: Name
+          Value: clouddevs-app
+        - Key: Environment
+          Value: dev
+
+Outputs:
+  BucketName:
+    Description: The bucket's name.
+    Value: !Ref AppBucket
+    Export:
+      # Export names must be unique in a region — build them from the stack name.
+      Name: !Sub "${AWS::StackName}-bucket-name"
+  BucketArn:
+    Description: The bucket's ARN.
+    Value: !GetAtt AppBucket.Arn
+    Export:
+      Name: !Sub "${AWS::StackName}-bucket-arn"
+  BucketWebsiteUrl:
+    Description: The bucket's web address, built with Sub and pseudo parameters.
+    Value: !Sub "https://${AppBucket}.s3.${AWS::Region}.amazonaws.com"

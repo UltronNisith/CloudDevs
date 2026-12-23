@@ -1,0 +1,25 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: CloudDevs Lab 4 — child template. The app bucket.
+
+Parameters:
+  Environment:
+    Description: Which environment this stack is for.
+    Type: String
+    Default: dev
+
+Resources:
+  AppBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      VersioningConfiguration:
+        Status: Enabled
+      Tags:
+        - Key: Name
+          Value: clouddevs-app
+        - Key: Environment
+          Value: !Ref Environment
+
+Outputs:
+  BucketName:
+    Description: The app bucket's name.
+    Value: !Ref AppBucket
